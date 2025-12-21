@@ -13,7 +13,7 @@ ABlinkingPlatform::ABlinkingPlatform()
 	
 	SetRootComponent(Root);
 	PlatformMesh->SetupAttachment(Root);
-	PlatformMesh->SetMassOverrideInKg(NAME_None, 1000000);
+	
 }
 
 // Called when the game starts or when spawned
@@ -21,6 +21,7 @@ void ABlinkingPlatform::BeginPlay()
 {
 	Super::BeginPlay();
 	//TimerHandler, Object, (duenio), delegado, time, loop?
+	PlatformMesh->SetMassOverrideInKg(NAME_None, 1000000);
 	GetWorldTimerManager().SetTimer(BlinkTimerHandle, this, &ABlinkingPlatform::Blink, 2, true);
 }
 

@@ -30,7 +30,7 @@ ABall::ABall()
 	Camera->SetupAttachment(SpringArm);
 
 	
-	MyMesh->SetMassOverrideInKg(NAME_None, 100);
+	
 }
 
 void ABall::SetBallController(AMyPlayerController* MyPlayerController)
@@ -43,6 +43,8 @@ void ABall::BeginPlay()
 {
 	Super::BeginPlay()
 	MyMesh->SetSimulatePhysics(true);
+	MyMesh->SetMassOverrideInKg(NAME_None, 100);
+	
 	OnTakeAnyDamage.AddDynamic(this, &ABall::OnDamageTaken);
 }
 
