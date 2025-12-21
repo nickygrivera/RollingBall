@@ -13,7 +13,7 @@ APushingCillinder::APushingCillinder()
 	
 	SetRootComponent(Root);
 	CylinderMesh->SetupAttachment(Root);
-	CylinderMesh->SetSimulatePhysics(true);
+	
 	//Pongo la masa muy elevada para que no se le empuje
 	CylinderMesh->SetMassOverrideInKg(NAME_None, 100);
 	CylinderMesh->SetEnableGravity(false);
@@ -23,6 +23,7 @@ APushingCillinder::APushingCillinder()
 void APushingCillinder::BeginPlay()
 {
 	Super::BeginPlay();
+	CylinderMesh->SetSimulatePhysics(true);//problema de unreal
 	//En Unity: rb.AddTorque //Con el bool del final, la masa no se tiene en cuenta a la hora de ejercer la fuerza
 	CylinderMesh->AddAngularImpulseInDegrees(FVector::UpVector * impulseForce, NAME_None, true);
 }	

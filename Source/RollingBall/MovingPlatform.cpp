@@ -17,7 +17,7 @@ AMovingPlatform::AMovingPlatform()
 	SetRootComponent(Root);
 	PlatformMesh->SetupAttachment(Root);
 	Spline->SetupAttachment(Root);
-	PlatformMesh->SetSimulatePhysics(true);
+	
 	PlatformMesh->SetMassOverrideInKg(NAME_None, 100000000);
 	PlatformMesh->SetEnableGravity(false);
 }
@@ -26,6 +26,7 @@ AMovingPlatform::AMovingPlatform()
 void AMovingPlatform::BeginPlay()
 {
 	Super::BeginPlay();
+	PlatformMesh->SetSimulatePhysics(true);
 	SplinePointsNum = Spline->GetNumberOfSplinePoints();
 	CalculateNewDestination();
 	//Como rb.linearVelocity en Unity

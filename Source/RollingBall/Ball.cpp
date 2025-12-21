@@ -29,7 +29,7 @@ ABall::ABall()
 	SpringArm->SetupAttachment(RootComponent);
 	Camera->SetupAttachment(SpringArm);
 
-	MyMesh->SetSimulatePhysics(true);
+	
 	MyMesh->SetMassOverrideInKg(NAME_None, 100);
 }
 
@@ -41,7 +41,8 @@ void ABall::SetBallController(AMyPlayerController* MyPlayerController)
 // Called when the game starts or when spawned
 void ABall::BeginPlay()
 {
-	Super::BeginPlay();
+	Super::BeginPlay()
+	MyMesh->SetSimulatePhysics(true);
 	OnTakeAnyDamage.AddDynamic(this, &ABall::OnDamageTaken);
 }
 
