@@ -41,7 +41,7 @@ void ABall::SetBallController(AMyPlayerController* MyPlayerController)
 // Called when the game starts or when spawned
 void ABall::BeginPlay()
 {
-	Super::BeginPlay()
+	Super::BeginPlay();
 	MyMesh->SetSimulatePhysics(true);
 	MyMesh->SetMassOverrideInKg(NAME_None, 100);
 	
